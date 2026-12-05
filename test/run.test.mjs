@@ -36,6 +36,7 @@ function fakeGitHub() {
 				return send(200, [{ filename: 'README.md', status: 'modified', additions: 1, deletions: 1, patch: '@@ -1 +1 @@\n-a\n+b' }]);
 			}
 			if (req.url === '/repos/o/r/actions/artifacts?name=gnomon-baseline-default&per_page=100') {
+				if (state.artifacts === 'denied') return send(403, { message: 'Resource not accessible by integration' });
 				if (!state.artifacts) return send(200, { artifacts: [] });
 				return send(200, {
 					artifacts: [
@@ -192,4 +193,12 @@ test('no baseline and missing inputs degrade to notes and warnings', async () =>
 	assert.match(summary, /No baseline for `master` yet/);
 	assert.doesNotMatch(summary, /Line coverage/);
 	assert.match(summary, /\| Tests \| 1 passed, 1 skipped \| — \| — \|/);
+});
+
+test('a token without actions: read gets a clear warning, not a failure', async () => {
+	gh.state.artifacts = 'denied';
+	logs.length = 0;
+	assert.equal(await run(env('pull_request', prEvent, { GNOMON_COMMENT: 'false' })), 0);
+	assert.ok(logs.some((l) => l.includes('give the job `permissions: actions: read`')));
+	assert.match(fs.readFileSync(path.join(ws, 'summary.md'), 'utf8'), /No baseline for `master` yet/);
 });
