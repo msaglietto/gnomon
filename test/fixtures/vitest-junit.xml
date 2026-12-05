@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="22" failures="0" errors="0" time="0.040550417">
+    <testsuite name="src/pwa.test.ts" timestamp="2026-12-05T23:45:29.869Z" hostname="runner" tests="22" failures="0" errors="0" skipped="0" time="0.040550417">
+        <testcase classname="src/pwa.test.ts" name="manifest &gt; identity and display" time="0.000554709">
+        </testcase>
+        <testcase classname="src/pwa.test.ts" name="manifest &gt; colours match the light canvas token in app.css" time="0.000068583">
+        </testcase>
+        <testcase classname="src/pwa.test.ts" name="icons &gt; every icon file exists and matches its stated size" time="0.000808916">
+        </testcase>
+        <testcase classname="src/pwa.test.ts" name="icons &gt; has maskable and any PNGs at 192x192" time="0.000067583">
+        </testcase>
+        <testcase classname="src/pwa.test.ts" name="icons &gt; has maskable and any PNGs at 512x512" time="0.000048375">
+        </testcase>
+        <testcase classname="src/pwa.test.ts" name="every PNG tile &gt; static/icons/icon-192.png is opaque, full-bleed and has a mark" time="0.004730834">
+        </testcase>
+        <testcase classname="src/pwa.test.ts" name="every PNG tile &gt; static/icons/icon-512.png is opaque, full-bleed and has a mark" time="0.005450625">
+        </testcase>
+        <testcase classname="src/pwa.test.ts" name="every PNG tile &gt; static/icons/maskable-192.png is opaque, full-bleed and has a mark" time="0.000984834">
+        </testcase>
+        <testcase classname="src/pwa.test.ts" name="every PNG tile &gt; static/icons/maskable-512.png is opaque, full-bleed and has a mark" time="0.005222209">
+        </testcase>
+        <testcase classname="src/pwa.test.ts" name="every PNG tile &gt; static/apple-touch-icon.png is opaque, full-bleed and has a mark" time="0.000966166">
+        </testcase>
+        <testcase classname="src/pwa.test.ts" name="maskable safe zone &gt; there are maskable PNGs to check" time="0.00007675">
+        </testcase>
+        <testcase classname="src/pwa.test.ts" name="maskable safe zone &gt; mark stays inside the 40% circle at 192x192" time="0.003062959">
+        </testcase>
+        <testcase classname="src/pwa.test.ts" name="maskable safe zone &gt; mark stays inside the 40% circle at 512x512" time="0.016060292">
+        </testcase>
+        <testcase classname="src/pwa.test.ts" name="maskable safe zone &gt; apple-touch-icon is 180x180 with opaque corners" time="0.0007775">
+        </testcase>
+        <testcase classname="src/pwa.test.ts" name="app.html head &gt; manifest link sends credentials for Cloudflare Access" time="0.000115375">
+        </testcase>
+        <testcase classname="src/pwa.test.ts" name="app.html head &gt; favicon and apple touch icon" time="0.000058583">
+        </testcase>
+        <testcase classname="src/pwa.test.ts" name="app.html head &gt; theme-color metas for light and dark" time="0.000044209">
+        </testcase>
+        <testcase classname="src/pwa.test.ts" name="deploy guard &gt; no workflow or package script deploys, logs in or touches remote" time="0.000265792">
+        </testcase>
+        <testcase classname="src/pwa.test.ts" name="theme &gt; both dark blocks declare identical properties and values" time="0.000325667">
+        </testcase>
+        <testcase classname="src/pwa.test.ts" name="theme &gt; light tokens declare color-scheme: light" time="0.000049417">
+        </testcase>
+        <testcase classname="src/pwa.test.ts" name="theme &gt; app.html has a pre-paint script reading the stored preference" time="0.000134667">
+        </testcase>
+        <testcase classname="src/pwa.test.ts" name="theme &gt; theme.ts canvas colours match app.css" time="0.00002125">
+        </testcase>
+    </testsuite>
+</testsuites>

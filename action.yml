@@ -1,0 +1,101 @@
+name: Gnomon
+description: Posts one PR comment with the coverage change, changed-line coverage, test counts, build size and diff stats.
+author: msaglietto
+branding:
+  icon: sun
+  color: orange
+
+inputs:
+  coverage:
+    description: Coverage reports (LCOV or Cobertura XML), one path or glob per line. Merged when several match.
+    required: false
+    default: ''
+  test-results:
+    description: Test results (JUnit XML, or the Dart/Flutter JSON reporter), one path or glob per line.
+    required: false
+    default: ''
+  size:
+    description: Build outputs to weigh, one per line as `path-or-glob` or `label=path-or-glob`. A directory counts every file in it.
+    required: false
+    default: ''
+  id:
+    description: Name for this report. Use different ids to run Gnomon more than once in a repo (e.g. one per package); each gets its own comment and baseline.
+    required: false
+    default: default
+  comment:
+    description: Post or update the PR comment. When false, the report only goes to the job summary.
+    required: false
+    default: 'true'
+  todo-pattern:
+    description: Regular expression for added lines to list as new TODOs.
+    required: false
+    default: '\b(TODO|FIXME|HACK|XXX)\b'
+  fail-under-changed:
+    description: Fail when the coverage of changed lines is below this percent. Empty means never.
+    required: false
+    default: ''
+  max-coverage-drop:
+    description: Fail when line coverage drops more than this many percentage points against the baseline. Empty means never.
+    required: false
+    default: ''
+  baseline-branch:
+    description: Branch whose pushes save the baseline. Defaults to the repository's default branch.
+    required: false
+    default: ''
+  github-token:
+    description: Token used to read the PR diff and write the comment.
+    required: false
+    default: ${{ github.token }}
+
+outputs:
+  coverage:
+    description: Line coverage percent of this run.
+    value: ${{ steps.report.outputs.coverage }}
+  coverage-delta:
+    description: Line coverage change in percentage points against the baseline (PRs only).
+    value: ${{ steps.report.outputs.coverage-delta }}
+  changed-coverage:
+    description: Percent of changed executable lines covered (PRs only).
+    value: ${{ steps.report.outputs.changed-coverage }}
+  tests-failed:
+    description: Number of failed tests.
+    value: ${{ steps.report.outputs.tests-failed }}
+
+runs:
+  using: composite
+  steps:
+    - name: Restore baseline
+      if: startsWith(github.event_name, 'pull_request')
+      uses: actions/cache/restore@v6
+      with:
+        path: ${{ runner.temp }}/gnomon-${{ inputs.id }}
+        key: gnomon-v1-${{ inputs.id }}-${{ github.event.pull_request.base.sha }}
+        restore-keys: |
+          gnomon-v1-${{ inputs.id }}-${{ github.event.pull_request.base.sha }}-
+          gnomon-v1-${{ inputs.id }}-
+
+    - name: Report
+      id: report
+      shell: bash
+      run: node "$GITHUB_ACTION_PATH/src/main.mjs"
+      env:
+        GNOMON_ID: ${{ inputs.id }}
+        GNOMON_COVERAGE: ${{ inputs.coverage }}
+        GNOMON_TEST_RESULTS: ${{ inputs.test-results }}
+        GNOMON_SIZE: ${{ inputs.size }}
+        GNOMON_COMMENT: ${{ inputs.comment }}
+        GNOMON_TODO_PATTERN: ${{ inputs.todo-pattern }}
+        GNOMON_FAIL_UNDER_CHANGED: ${{ inputs.fail-under-changed }}
+        GNOMON_MAX_COVERAGE_DROP: ${{ inputs.max-coverage-drop }}
+        GNOMON_TOKEN: ${{ inputs.github-token }}
+        GNOMON_BASELINE_DIR: ${{ runner.temp }}/gnomon-${{ inputs.id }}
+
+    - name: Save baseline
+      if: >-
+        !startsWith(github.event_name, 'pull_request') &&
+        github.ref == format('refs/heads/{0}', inputs.baseline-branch || github.event.repository.default_branch)
+      continue-on-error: true
+      uses: actions/cache/save@v6
+      with:
+        path: ${{ runner.temp }}/gnomon-${{ inputs.id }}
+        key: gnomon-v1-${{ inputs.id }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}

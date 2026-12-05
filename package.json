@@ -1,0 +1,17 @@
+{
+	"name": "gnomon",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"description": "GitHub Action: one PR comment with coverage change, changed-line coverage, tests, build size and diff stats.",
+	"license": "MIT",
+	"packageManager": "pnpm@12.26.0",
+	"scripts": {
+		"test": "node --test",
+		"check": "tsc -p ."
+	},
+	"devDependencies": {
+		"@types/node": "^24.0.0",
+		"typescript": "^6.0.3"
+	}
+}

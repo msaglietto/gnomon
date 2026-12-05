@@ -1,0 +1,139 @@
+{"protocolVersion":"0.1.1","runnerVersion":"1.32.0","pid":85656,"type":"start","time":0}
+{"suite":{"id":0,"platform":"vm","path":"/home/runner/work/app/app/test/duration_format_test.dart"},"type":"suite","time":0}
+{"test":{"id":1,"name":"loading /home/runner/work/app/app/test/duration_format_test.dart","suiteID":0,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":0}
+{"suite":{"id":2,"platform":"vm","path":"/home/runner/work/app/app/test/compact_count_test.dart"},"type":"suite","time":1}
+{"test":{"id":3,"name":"loading /home/runner/work/app/app/test/compact_count_test.dart","suiteID":2,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":1}
+{"count":2,"time":1,"type":"allSuites"}
+{"testID":3,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":4816}
+{"group":{"id":4,"suiteID":2,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":3,"line":null,"column":null,"url":null},"type":"group","time":4817}
+{"group":{"id":5,"suiteID":2,"parentID":4,"name":"compactCount","metadata":{"skip":false,"skipReason":null},"testCount":3,"line":5,"column":3,"url":"file:///home/runner/work/app/app/test/compact_count_test.dart"},"type":"group","time":4817}
+{"test":{"id":6,"name":"compactCount formats small counts as literal numbers","suiteID":2,"groupIDs":[4,5],"metadata":{"skip":false,"skipReason":null},"line":6,"column":5,"url":"file:///home/runner/work/app/app/test/compact_count_test.dart"},"type":"testStart","time":4817}
+{"testID":6,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4826}
+{"test":{"id":7,"name":"compactCount formats thousands with k suffix","suiteID":2,"groupIDs":[4,5],"metadata":{"skip":false,"skipReason":null},"line":13,"column":5,"url":"file:///home/runner/work/app/app/test/compact_count_test.dart"},"type":"testStart","time":4826}
+{"testID":7,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4827}
+{"test":{"id":8,"name":"compactCount formats millions with M suffix","suiteID":2,"groupIDs":[4,5],"metadata":{"skip":false,"skipReason":null},"line":23,"column":5,"url":"file:///home/runner/work/app/app/test/compact_count_test.dart"},"type":"testStart","time":4827}
+{"testID":8,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4828}
+{"testID":1,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":4870}
+{"group":{"id":9,"suiteID":0,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":56,"line":null,"column":null,"url":null},"type":"group","time":4870}
+{"group":{"id":10,"suiteID":0,"parentID":9,"name":"formatPrecise","metadata":{"skip":false,"skipReason":null},"testCount":11,"line":19,"column":3,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"group","time":4870}
+{"test":{"id":11,"name":"formatPrecise formats 0:00:00.000000 -> \"0:00\"","suiteID":0,"groupIDs":[9,10],"metadata":{"skip":false,"skipReason":null},"line":33,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4870}
+{"testID":11,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4878}
+{"test":{"id":12,"name":"formatPrecise formats 0:00:05.000000 -> \"0:05\"","suiteID":0,"groupIDs":[9,10],"metadata":{"skip":false,"skipReason":null},"line":33,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4878}
+{"testID":12,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4879}
+{"test":{"id":13,"name":"formatPrecise formats 0:01:00.000000 -> \"1:00\"","suiteID":0,"groupIDs":[9,10],"metadata":{"skip":false,"skipReason":null},"line":33,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4879}
+{"testID":13,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4880}
+{"test":{"id":14,"name":"formatPrecise formats 0:01:30.000000 -> \"1:30\"","suiteID":0,"groupIDs":[9,10],"metadata":{"skip":false,"skipReason":null},"line":33,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4880}
+{"testID":14,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4880}
+{"test":{"id":15,"name":"formatPrecise formats 0:05:00.000000 -> \"5:00\"","suiteID":0,"groupIDs":[9,10],"metadata":{"skip":false,"skipReason":null},"line":33,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4881}
+{"testID":15,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4881}
+{"test":{"id":16,"name":"formatPrecise formats 0:15:00.000000 -> \"15:00\"","suiteID":0,"groupIDs":[9,10],"metadata":{"skip":false,"skipReason":null},"line":33,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4881}
+{"testID":16,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4882}
+{"test":{"id":17,"name":"formatPrecise formats 1:30:00.000000 -> \"90:00\"","suiteID":0,"groupIDs":[9,10],"metadata":{"skip":false,"skipReason":null},"line":33,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4882}
+{"testID":17,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4883}
+{"test":{"id":18,"name":"formatPrecise formats 2:00:00.000000 -> \"120:00\"","suiteID":0,"groupIDs":[9,10],"metadata":{"skip":false,"skipReason":null},"line":33,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4883}
+{"testID":18,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4884}
+{"test":{"id":19,"name":"formatPrecise formats 0:05:30.000000 -> \"5:30\"","suiteID":0,"groupIDs":[9,10],"metadata":{"skip":false,"skipReason":null},"line":33,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4884}
+{"testID":19,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4884}
+{"test":{"id":20,"name":"formatPrecise floors sub-second remainder (89.4s -> \"1:29\", NOT ceil)","suiteID":0,"groupIDs":[9,10],"metadata":{"skip":false,"skipReason":null},"line":38,"column":5,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4884}
+{"testID":20,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4885}
+{"test":{"id":21,"name":"formatPrecise clamps negative input to \"0:00\"","suiteID":0,"groupIDs":[9,10],"metadata":{"skip":false,"skipReason":null},"line":42,"column":5,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4885}
+{"testID":21,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4886}
+{"group":{"id":22,"suiteID":0,"parentID":9,"name":"formatPrecise shape property","metadata":{"skip":false,"skipReason":null},"testCount":11,"line":47,"column":3,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"group","time":4886}
+{"test":{"id":23,"name":"formatPrecise shape property 0:00:00.000000 matches ^\\d+:\\d\\d$","suiteID":0,"groupIDs":[9,22],"metadata":{"skip":false,"skipReason":null},"line":65,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4886}
+{"testID":23,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4887}
+{"test":{"id":24,"name":"formatPrecise shape property 0:00:01.000000 matches ^\\d+:\\d\\d$","suiteID":0,"groupIDs":[9,22],"metadata":{"skip":false,"skipReason":null},"line":65,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4887}
+{"testID":24,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4888}
+{"test":{"id":25,"name":"formatPrecise shape property 0:00:59.000000 matches ^\\d+:\\d\\d$","suiteID":0,"groupIDs":[9,22],"metadata":{"skip":false,"skipReason":null},"line":65,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4888}
+{"testID":25,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4888}
+{"test":{"id":26,"name":"formatPrecise shape property 0:01:00.000000 matches ^\\d+:\\d\\d$","suiteID":0,"groupIDs":[9,22],"metadata":{"skip":false,"skipReason":null},"line":65,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4888}
+{"testID":26,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4889}
+{"test":{"id":27,"name":"formatPrecise shape property 0:01:01.000000 matches ^\\d+:\\d\\d$","suiteID":0,"groupIDs":[9,22],"metadata":{"skip":false,"skipReason":null},"line":65,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4889}
+{"testID":27,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4889}
+{"test":{"id":28,"name":"formatPrecise shape property 0:07:03.000000 matches ^\\d+:\\d\\d$","suiteID":0,"groupIDs":[9,22],"metadata":{"skip":false,"skipReason":null},"line":65,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4890}
+{"testID":28,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4890}
+{"test":{"id":29,"name":"formatPrecise shape property 0:59:59.000000 matches ^\\d+:\\d\\d$","suiteID":0,"groupIDs":[9,22],"metadata":{"skip":false,"skipReason":null},"line":65,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4890}
+{"testID":29,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4891}
+{"test":{"id":30,"name":"formatPrecise shape property 1:00:00.000000 matches ^\\d+:\\d\\d$","suiteID":0,"groupIDs":[9,22],"metadata":{"skip":false,"skipReason":null},"line":65,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4891}
+{"testID":30,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4892}
+{"test":{"id":31,"name":"formatPrecise shape property 1:30:00.000000 matches ^\\d+:\\d\\d$","suiteID":0,"groupIDs":[9,22],"metadata":{"skip":false,"skipReason":null},"line":65,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4892}
+{"testID":31,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4892}
+{"test":{"id":32,"name":"formatPrecise shape property 2:00:00.000000 matches ^\\d+:\\d\\d$","suiteID":0,"groupIDs":[9,22],"metadata":{"skip":false,"skipReason":null},"line":65,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4892}
+{"testID":32,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4893}
+{"test":{"id":33,"name":"formatPrecise shape property 3:20:09.000000 matches ^\\d+:\\d\\d$","suiteID":0,"groupIDs":[9,22],"metadata":{"skip":false,"skipReason":null},"line":65,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4893}
+{"testID":33,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4893}
+{"group":{"id":34,"suiteID":0,"parentID":9,"name":"formatPrecise carry identity","metadata":{"skip":false,"skipReason":null},"testCount":5,"line":72,"column":3,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"group","time":4894}
+{"test":{"id":35,"name":"formatPrecise carry identity 59s -> \"0:59\"","suiteID":0,"groupIDs":[9,34],"metadata":{"skip":false,"skipReason":null},"line":82,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4894}
+{"testID":35,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4894}
+{"test":{"id":36,"name":"formatPrecise carry identity 60s -> \"1:00\"","suiteID":0,"groupIDs":[9,34],"metadata":{"skip":false,"skipReason":null},"line":82,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4894}
+{"testID":36,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4895}
+{"test":{"id":37,"name":"formatPrecise carry identity 61s -> \"1:01\"","suiteID":0,"groupIDs":[9,34],"metadata":{"skip":false,"skipReason":null},"line":82,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4895}
+{"testID":37,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4896}
+{"test":{"id":38,"name":"formatPrecise carry identity 119s -> \"1:59\"","suiteID":0,"groupIDs":[9,34],"metadata":{"skip":false,"skipReason":null},"line":82,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4896}
+{"testID":38,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4896}
+{"test":{"id":39,"name":"formatPrecise carry identity 120s -> \"2:00\"","suiteID":0,"groupIDs":[9,34],"metadata":{"skip":false,"skipReason":null},"line":82,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4896}
+{"testID":39,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4897}
+{"group":{"id":40,"suiteID":0,"parentID":9,"name":"formatDuration unchanged (criterion 5)","metadata":{"skip":false,"skipReason":null},"testCount":5,"line":95,"column":3,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"group","time":4897}
+{"test":{"id":41,"name":"formatDuration unchanged (criterion 5) formats 0:00:00.000000 -> \"0 min\"","suiteID":0,"groupIDs":[9,40],"metadata":{"skip":false,"skipReason":null},"line":105,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4897}
+{"testID":41,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4898}
+{"test":{"id":42,"name":"formatDuration unchanged (criterion 5) formats 0:05:00.000000 -> \"5 min\"","suiteID":0,"groupIDs":[9,40],"metadata":{"skip":false,"skipReason":null},"line":105,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4898}
+{"testID":42,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4898}
+{"test":{"id":43,"name":"formatDuration unchanged (criterion 5) formats 0:59:00.000000 -> \"59 min\"","suiteID":0,"groupIDs":[9,40],"metadata":{"skip":false,"skipReason":null},"line":105,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4898}
+{"testID":43,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4899}
+{"test":{"id":44,"name":"formatDuration unchanged (criterion 5) formats 1:00:00.000000 -> \"1h 0m\"","suiteID":0,"groupIDs":[9,40],"metadata":{"skip":false,"skipReason":null},"line":105,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4899}
+{"testID":44,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4899}
+{"test":{"id":45,"name":"formatDuration unchanged (criterion 5) formats 1:30:00.000000 -> \"1h 30m\"","suiteID":0,"groupIDs":[9,40],"metadata":{"skip":false,"skipReason":null},"line":105,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4900}
+{"testID":45,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4900}
+{"group":{"id":46,"suiteID":0,"parentID":9,"name":"formatDurationHybrid","metadata":{"skip":false,"skipReason":null},"testCount":5,"line":116,"column":3,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"group","time":4900}
+{"test":{"id":47,"name":"formatDurationHybrid formats 0:05:30.000000 -> \"5:30\"","suiteID":0,"groupIDs":[9,46],"metadata":{"skip":false,"skipReason":null},"line":125,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4900}
+{"testID":47,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4901}
+{"test":{"id":48,"name":"formatDurationHybrid formats 0:01:30.000000 -> \"1:30\"","suiteID":0,"groupIDs":[9,46],"metadata":{"skip":false,"skipReason":null},"line":125,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4901}
+{"testID":48,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4901}
+{"test":{"id":49,"name":"formatDurationHybrid formats 0:15:00.000000 -> \"15 min\"","suiteID":0,"groupIDs":[9,46],"metadata":{"skip":false,"skipReason":null},"line":125,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4901}
+{"testID":49,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4902}
+{"test":{"id":50,"name":"formatDurationHybrid formats 1:30:00.000000 -> \"1h 30m\"","suiteID":0,"groupIDs":[9,46],"metadata":{"skip":false,"skipReason":null},"line":125,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4902}
+{"testID":50,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4903}
+{"test":{"id":51,"name":"formatDurationHybrid formats 0:00:00.000000 -> \"0 min\"","suiteID":0,"groupIDs":[9,46],"metadata":{"skip":false,"skipReason":null},"line":125,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4903}
+{"testID":51,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4903}
+{"group":{"id":52,"suiteID":0,"parentID":9,"name":"formatDurationSum","metadata":{"skip":false,"skipReason":null},"testCount":4,"line":135,"column":3,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"group","time":4903}
+{"test":{"id":53,"name":"formatDurationSum formats 0:25:30.000000 -> \"25 min 30 s\"","suiteID":0,"groupIDs":[9,52],"metadata":{"skip":false,"skipReason":null},"line":143,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4903}
+{"testID":53,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4904}
+{"test":{"id":54,"name":"formatDurationSum formats 0:25:00.000000 -> \"25 min\"","suiteID":0,"groupIDs":[9,52],"metadata":{"skip":false,"skipReason":null},"line":143,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4904}
+{"testID":54,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4904}
+{"test":{"id":55,"name":"formatDurationSum formats 1:30:00.000000 -> \"1h 30m\"","suiteID":0,"groupIDs":[9,52],"metadata":{"skip":false,"skipReason":null},"line":143,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4905}
+{"testID":55,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4905}
+{"test":{"id":56,"name":"formatDurationSum formats 0:00:00.000000 -> \"0 min\"","suiteID":0,"groupIDs":[9,52],"metadata":{"skip":false,"skipReason":null},"line":143,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4905}
+{"testID":56,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4906}
+{"group":{"id":57,"suiteID":0,"parentID":9,"name":"durationSemantics","metadata":{"skip":false,"skipReason":null},"testCount":6,"line":152,"column":3,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"group","time":4906}
+{"test":{"id":58,"name":"durationSemantics speaks 0:05:30.000000 -> \"5 minutes 30 seconds\"","suiteID":0,"groupIDs":[9,57],"metadata":{"skip":false,"skipReason":null},"line":162,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4906}
+{"testID":58,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4906}
+{"test":{"id":59,"name":"durationSemantics speaks 0:15:00.000000 -> \"15 minutes\"","suiteID":0,"groupIDs":[9,57],"metadata":{"skip":false,"skipReason":null},"line":162,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4907}
+{"testID":59,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4907}
+{"test":{"id":60,"name":"durationSemantics speaks 0:00:00.000000 -> \"0 minutes\"","suiteID":0,"groupIDs":[9,57],"metadata":{"skip":false,"skipReason":null},"line":162,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4907}
+{"testID":60,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4908}
+{"test":{"id":61,"name":"durationSemantics speaks 0:01:00.000000 -> \"1 minute\"","suiteID":0,"groupIDs":[9,57],"metadata":{"skip":false,"skipReason":null},"line":162,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4908}
+{"testID":61,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4908}
+{"test":{"id":62,"name":"durationSemantics speaks 0:00:01.000000 -> \"1 second\"","suiteID":0,"groupIDs":[9,57],"metadata":{"skip":false,"skipReason":null},"line":162,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4908}
+{"testID":62,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4909}
+{"test":{"id":63,"name":"durationSemantics speaks 0:01:30.000000 -> \"1 minute 30 seconds\"","suiteID":0,"groupIDs":[9,57],"metadata":{"skip":false,"skipReason":null},"line":162,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4909}
+{"testID":63,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4910}
+{"group":{"id":64,"suiteID":0,"parentID":9,"name":"durationFieldSeed exact token","metadata":{"skip":false,"skipReason":null},"testCount":5,"line":174,"column":3,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"group","time":4910}
+{"test":{"id":65,"name":"durationFieldSeed exact token seeds null -> \"\"","suiteID":0,"groupIDs":[9,64],"metadata":{"skip":false,"skipReason":null},"line":183,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4910}
+{"testID":65,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4911}
+{"test":{"id":66,"name":"durationFieldSeed exact token seeds 0:00:00.000000 -> \"0\"","suiteID":0,"groupIDs":[9,64],"metadata":{"skip":false,"skipReason":null},"line":183,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4911}
+{"testID":66,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4912}
+{"test":{"id":67,"name":"durationFieldSeed exact token seeds 0:15:00.000000 -> \"15\"","suiteID":0,"groupIDs":[9,64],"metadata":{"skip":false,"skipReason":null},"line":183,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4912}
+{"testID":67,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4912}
+{"test":{"id":68,"name":"durationFieldSeed exact token seeds 0:01:30.000000 -> \"1m30s\"","suiteID":0,"groupIDs":[9,64],"metadata":{"skip":false,"skipReason":null},"line":183,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4912}
+{"testID":68,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4913}
+{"test":{"id":69,"name":"durationFieldSeed exact token seeds 0:05:30.000000 -> \"5m30s\"","suiteID":0,"groupIDs":[9,64],"metadata":{"skip":false,"skipReason":null},"line":183,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4913}
+{"testID":69,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4914}
+{"group":{"id":70,"suiteID":0,"parentID":9,"name":"durationFieldSeed round-trips through parseDuration","metadata":{"skip":false,"skipReason":null},"testCount":4,"line":189,"column":3,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"group","time":4914}
+{"test":{"id":71,"name":"durationFieldSeed round-trips through parseDuration parseDuration(durationFieldSeed(0:01:30.000000)) == 0:01:30.000000","suiteID":0,"groupIDs":[9,70],"metadata":{"skip":false,"skipReason":null},"line":197,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4914}
+{"testID":71,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4915}
+{"test":{"id":72,"name":"durationFieldSeed round-trips through parseDuration parseDuration(durationFieldSeed(0:15:00.000000)) == 0:15:00.000000","suiteID":0,"groupIDs":[9,70],"metadata":{"skip":false,"skipReason":null},"line":197,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4915}
+{"testID":72,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4916}
+{"test":{"id":73,"name":"durationFieldSeed round-trips through parseDuration parseDuration(durationFieldSeed(0:00:00.000000)) == 0:00:00.000000","suiteID":0,"groupIDs":[9,70],"metadata":{"skip":false,"skipReason":null},"line":197,"column":7,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4916}
+{"testID":73,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4916}
+{"test":{"id":74,"name":"durationFieldSeed round-trips through parseDuration null seeds empty (field renders placeholder only)","suiteID":0,"groupIDs":[9,70],"metadata":{"skip":false,"skipReason":null},"line":202,"column":5,"url":"file:///home/runner/work/app/app/test/duration_format_test.dart"},"type":"testStart","time":4916}
+{"testID":74,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4917}
+{"success":true,"type":"done","time":5134}
