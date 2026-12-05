@@ -16,8 +16,10 @@ import { mergeTests, parseTestResults } from './tests.mjs';
 const SNAPSHOT_FILE = 'snapshot.json';
 const SNAPSHOT_VERSION = 1;
 
+let log = console.log;
+
 /** @param {string} msg */
-const warn = (msg) => console.log(`::warning title=Gnomon::${msg.replace(/\r?\n/g, '%0A')}`);
+const warn = (msg) => log(`::warning title=Gnomon::${msg.replace(/\r?\n/g, '%0A')}`);
 
 /** @param {string | undefined} file @param {string} text */
 function append(file, text) {
@@ -49,7 +51,7 @@ function collect(env, root) {
 		? attempt('Reading coverage', () => {
 				const files = expand(coveragePatterns, root);
 				if (!files.length) throw new Error(`no coverage report matched: ${coveragePatterns.join(', ')}`);
-				console.log(`Coverage reports: ${files.join(', ')}`);
+				log(`Coverage reports: ${files.join(', ')}`);
 				return loadCoverage(files, root);
 			})
 		: null;
@@ -58,7 +60,7 @@ function collect(env, root) {
 		? attempt('Reading test results', () => {
 				const files = expand(testPatterns, root);
 				if (!files.length) throw new Error(`no test results matched: ${testPatterns.join(', ')}`);
-				console.log(`Test results: ${files.join(', ')}`);
+				log(`Test results: ${files.join(', ')}`);
 				return mergeTests(files.map((f) => parseTestResults(fs.readFileSync(path.join(root, f), 'utf8'))));
 			})
 		: null;
@@ -89,8 +91,12 @@ function setOutputs(env, outputs) {
 	for (const [k, v] of Object.entries(outputs)) append(env.GITHUB_OUTPUT, `${k}=${v}`);
 }
 
-/** @param {NodeJS.ProcessEnv} env */
-export async function run(env = process.env) {
+/**
+ * @param {NodeJS.ProcessEnv} env
+ * @param {{ log?: (line: string) => void }} [opts]
+ */
+export async function run(env = process.env, opts = {}) {
+	log = opts.log ?? console.log;
 	const root = env.GITHUB_WORKSPACE || process.cwd();
 	const id = env.GNOMON_ID?.trim() || 'default';
 	const eventName = env.GITHUB_EVENT_NAME ?? '';
@@ -114,7 +120,10 @@ export async function run(env = process.env) {
 		fs.mkdirSync(baselineDir, { recursive: true });
 		fs.writeFileSync(path.join(baselineDir, SNAPSHOT_FILE), JSON.stringify(snap));
 		append(env.GITHUB_STEP_SUMMARY, renderSnapshot(id, head));
-		console.log(`Snapshot written to ${baselineDir}`);
+		const branch = env.GNOMON_BASELINE_BRANCH?.trim() || event.repository?.default_branch;
+		const save = Boolean(branch) && env.GITHUB_REF === `refs/heads/${branch}`;
+		setOutputs(env, { save: String(save) });
+		log(save ? `Baseline for ${branch} written to ${baselineDir}` : `Not saving a baseline: ${env.GITHUB_REF} is not refs/heads/${branch}`);
 		return 0;
 	}
 
@@ -193,7 +202,7 @@ export async function run(env = process.env) {
 	if (env.GNOMON_COMMENT !== 'false') {
 		try {
 			const { url, created } = await api.upsertComment(pr.number, marker(id), body);
-			console.log(`${created ? 'Created' : 'Updated'} comment ${url}`);
+			log(`${created ? 'Created' : 'Updated'} comment ${url}`);
 		} catch (err) {
 			warn(
 				`Could not comment on the PR (the job needs \`permissions: pull-requests: write\`; PRs from forks get a read-only token). The report is in the job summary. ${err instanceof Error ? err.message : err}`,
@@ -201,7 +210,7 @@ export async function run(env = process.env) {
 		}
 	}
 
-	for (const f of failures) console.log(`::error title=Gnomon::${f}`);
+	for (const f of failures) log(`::error title=Gnomon::${f}`);
 	return failures.length ? 1 : 0;
 }
 

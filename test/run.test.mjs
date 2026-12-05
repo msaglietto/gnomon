@@ -4,7 +4,10 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { after, before, test } from 'node:test';
-import { run } from '../src/main.mjs';
+import { run as runMain } from '../src/main.mjs';
+
+const logs = [];
+const run = (e) => runMain(e, { log: (l) => logs.push(l) });
 
 /** Fake GitHub API: PR files over two pages, comments kept in memory. */
 function fakeGitHub() {
@@ -102,14 +105,20 @@ function env(eventName, event, extra = {}) {
 
 const prEvent = { pull_request: { number: 7, base: { sha: 'a'.repeat(40), ref: 'master' }, head: { sha: 'c'.repeat(40) } } };
 
-test('push writes a baseline snapshot', async () => {
-	const code = await run(env('push', {}));
+test('push to the default branch writes a baseline and asks to save it', async () => {
+	const code = await run(env('push', { repository: { default_branch: 'master' } }, { GITHUB_REF: 'refs/heads/master' }));
 	assert.equal(code, 0);
 	const snap = JSON.parse(fs.readFileSync(path.join(ws, 'baseline/snapshot.json'), 'utf8'));
 	assert.equal(snap.sha, 'b'.repeat(40));
 	assert.deepEqual([snap.coverage.covered, snap.coverage.total], [3, 5]);
 	assert.equal(snap.sizes[0].bytes, 5000);
 	assert.match(fs.readFileSync(path.join(ws, 'summary.md'), 'utf8'), /Line coverage: 60\.00%/);
+	assert.match(fs.readFileSync(path.join(ws, 'output.txt'), 'utf8'), /^save=true$/m);
+});
+
+test('push to another branch does not ask to save', async () => {
+	await run(env('push', { repository: { default_branch: 'master' } }, { GITHUB_REF: 'refs/heads/feature', GNOMON_BASELINE_DIR: path.join(ws, 'other') }));
+	assert.match(fs.readFileSync(path.join(ws, 'output.txt'), 'utf8'), /^save=false$/m);
 });
 
 test('PR compares with the baseline and creates, then updates, one comment', async () => {
