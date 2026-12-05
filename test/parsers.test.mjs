@@ -12,7 +12,7 @@ test('flutter lcov: package-relative paths and line hits', () => {
 	const records = parseLcov(fixture('flutter-lcov.info'));
 	assert.deepEqual(
 		records.map((r) => r.file),
-		['lib/util/compact_count.dart', 'lib/util/duration_format.dart', 'lib/parsing/routine_parser.dart', 'lib/models/task.dart'],
+		['lib/src/module_a.dart', 'lib/src/module_b.dart', 'lib/src/module_c.dart', 'lib/src/module_d.dart'],
 	);
 	assert.equal(records[0].lines.get(8), 2);
 });

@@ -24,7 +24,7 @@ Every section is optional. With no inputs at all you still get the diff stats an
 
 ## Setup
 
-Run the same job on pull requests **and** on pushes to your default branch. The push run saves the baseline the PRs compare against (in the Actions cache, keyed by commit).
+Run the same job on pull requests **and** on pushes to your default branch. The push run saves the baseline the PRs compare against.
 
 ```yaml
 on:
@@ -35,6 +35,7 @@ on:
 permissions:
   contents: read
   pull-requests: write # to post the comment
+  actions: read # to fetch the baseline artifact
 
 jobs:
   test:
@@ -65,6 +66,7 @@ Until the first push to the default branch runs, PR comments say "No baseline ye
 | `fail-under-changed` | | Fail the step when changed-line coverage is below this percent. |
 | `max-coverage-drop` | | Fail the step when line coverage drops more than this many points. |
 | `baseline-branch` | default branch | Branch whose pushes save the baseline. |
+| `baseline-retention-days` | `90` | Days to keep each baseline artifact. `0` uses the repository setting. |
 | `github-token` | `github.token` | Token for reading the PR diff and writing the comment. |
 
 Outputs: `coverage`, `coverage-delta`, `changed-coverage`, `tests-failed`.
@@ -133,7 +135,7 @@ coverage: packages/*/coverage/lcov.info
 
 - **Line coverage** counts lines the coverage tool marks executable. Branch data is ignored. The same file in several reports has its hits summed.
 - **Changed lines covered** counts the executable lines this PR adds, taken from GitHub's PR diff. Files missing from the coverage report are left out.
-- **Baseline:** pushes to the default branch save a small JSON snapshot in the Actions cache. A PR restores the snapshot of its base commit, or the newest one on that branch if there is none. The comment says when it used a newer or older commit than the PR's base.
+- **Baseline:** pushes to the default branch save a small JSON snapshot twice: in the Actions cache (fast, no extra permission) and as a workflow artifact named `gnomon-baseline-<id>`. A PR takes the snapshot of its base commit, or the newest one on that branch. It reads the cache first. GitHub drops cache entries nobody used for 7 days, so in a quiet repo the cache misses and the PR reads the artifact, which lasts `baseline-retention-days`. If the default branch gets no push for longer than that, the next PR says "No baseline yet". The comment says when the baseline commit differs from the PR's base.
 - **Size** sums every matched file, raw and gzip level 9.
 
 ## Development

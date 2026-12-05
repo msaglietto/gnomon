@@ -13,6 +13,8 @@ const run = (e) => runMain(e, { log: (l) => logs.push(l) });
 function fakeGitHub() {
 	const comments = [];
 	const calls = [];
+	const blobAuth = [];
+	const state = { artifacts: true };
 	const server = http.createServer((req, res) => {
 		let body = '';
 		req.on('data', (c) => (body += c));
@@ -33,6 +35,24 @@ function fakeGitHub() {
 			if (req.url === '/repos/o/r/pulls/7/files?per_page=100&page=2') {
 				return send(200, [{ filename: 'README.md', status: 'modified', additions: 1, deletions: 1, patch: '@@ -1 +1 @@\n-a\n+b' }]);
 			}
+			if (req.url === '/repos/o/r/actions/artifacts?name=gnomon-baseline-default&per_page=100') {
+				if (!state.artifacts) return send(200, { artifacts: [] });
+				return send(200, {
+					artifacts: [
+						{ expired: false, workflow_run: { head_branch: 'feature', head_sha: 'e'.repeat(40) }, archive_download_url: `${base}/dl/0` },
+						{ expired: false, workflow_run: { head_branch: 'master', head_sha: 'd'.repeat(40) }, archive_download_url: `${base}/dl/1` },
+					],
+				});
+			}
+			if (req.url === '/dl/1') {
+				res.writeHead(302, { location: `${base}/blob/1` });
+				return res.end();
+			}
+			if (req.url === '/blob/1') {
+				blobAuth.push(req.headers.authorization);
+				res.writeHead(200, { 'content-type': 'application/zip' });
+				return res.end(fs.readFileSync(new URL('./fixtures/baseline.zip', import.meta.url)));
+			}
 			if (req.method === 'GET' && req.url.startsWith('/repos/o/r/issues/7/comments')) return send(200, comments);
 			if (req.method === 'POST' && req.url === '/repos/o/r/issues/7/comments') {
 				const c = { id: 99, html_url: 'https://example/c/99', body: JSON.parse(body).body };
@@ -46,7 +66,7 @@ function fakeGitHub() {
 			send(404, { message: 'not found' });
 		});
 	});
-	return { server, comments, calls };
+	return { server, comments, calls, blobAuth, state };
 }
 
 let ws;
@@ -155,8 +175,17 @@ test('thresholds fail the step but still report', async () => {
 	assert.match(gh.comments[0].body, /\[!CAUTION\][\s\S]*66\.7%, below the required 90%/);
 });
 
-test('no baseline and missing inputs degrade to notes and warnings', async () => {
+test('without a cached baseline, the newest artifact from the base branch is used', async () => {
 	fs.rmSync(path.join(ws, 'baseline'), { recursive: true });
+	assert.equal(await run(env('pull_request', prEvent, { GNOMON_COMMENT: 'false' })), 0);
+	const summary = fs.readFileSync(path.join(ws, 'summary.md'), 'utf8');
+	assert.match(summary, /\| Line coverage \| 80\.00% \(4 \/ 5\) \| 20\.00% \| \+60\.00 pp ▲ \|/);
+	assert.match(summary, /latest baseline on `master` \(`ddddddd`\)/);
+	assert.deepEqual(gh.blobAuth, [undefined], 'the token is not sent to blob storage');
+});
+
+test('no baseline and missing inputs degrade to notes and warnings', async () => {
+	gh.state.artifacts = false;
 	const code = await run(env('pull_request', prEvent, { GNOMON_COVERAGE: 'nothing/*.info', GNOMON_COMMENT: 'false' }));
 	assert.equal(code, 0);
 	const summary = fs.readFileSync(path.join(ws, 'summary.md'), 'utf8');

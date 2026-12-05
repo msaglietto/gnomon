@@ -4,11 +4,12 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { changedLines, loadCoverage, summarize } from './coverage.mjs';
 import { addedLines, diffStats, findTodos } from './diff.mjs';
-import { client } from './github.mjs';
+import { client, GitHubError } from './github.mjs';
 import { expand, lines } from './glob.mjs';
 import { marker, pct, render, renderSnapshot } from './report.mjs';
 import { measure } from './size.mjs';
 import { mergeTests, parseTestResults } from './tests.mjs';
+import { unzip } from './zip.mjs';
 
 /** @typedef {import('./report.mjs').Measurements} Measurements */
 /** @typedef {import('./report.mjs').Snapshot} Snapshot */
@@ -127,10 +128,35 @@ export async function run(env = process.env, opts = {}) {
 		return 0;
 	}
 
-	const base = attempt('Reading baseline', () => readSnapshot(baselineDir));
 	const baseSha = pr.base.sha;
 	const baseRef = pr.base.ref;
 	const notes = [];
+	const api = client({
+		token: env.GNOMON_TOKEN ?? '',
+		apiUrl: env.GITHUB_API_URL || 'https://api.github.com',
+		repo: env.GITHUB_REPOSITORY ?? '',
+	});
+
+	let base = attempt('Reading cached baseline', () => readSnapshot(baselineDir));
+	if (base) {
+		log(`Baseline from cache: ${base.sha}`);
+	} else {
+		// The cache drops entries unused for 7 days; the artifact outlives it.
+		try {
+			const buf = await api.latestArtifact(`gnomon-baseline-${id}`, baseRef, baseSha);
+			const json = buf && unzip(buf).get(SNAPSHOT_FILE);
+			const snap = json ? JSON.parse(json.toString('utf8')) : null;
+			base = snap?.version === SNAPSHOT_VERSION ? snap : null;
+			if (base) log(`Baseline from artifact: ${base.sha}`);
+		} catch (err) {
+			const denied = err instanceof GitHubError && (err.status === 403 || err.status === 401);
+			warn(
+				denied
+					? 'Could not read baseline artifacts: give the job `permissions: actions: read`.'
+					: `Could not read baseline artifacts: ${err instanceof Error ? err.message : err}`,
+			);
+		}
+	}
 	if (!base) {
 		notes.push(
 			`No baseline for \`${baseRef}\` yet. It is saved when this action runs on a push to \`${baseRef}\`, so merging this PR seeds it.`,
@@ -138,12 +164,6 @@ export async function run(env = process.env, opts = {}) {
 	} else if (base.sha !== baseSha) {
 		notes.push(`Compared with the latest baseline on \`${baseRef}\` (\`${base.sha.slice(0, 7)}\`), not this PR's base (\`${baseSha.slice(0, 7)}\`).`);
 	}
-
-	const api = client({
-		token: env.GNOMON_TOKEN ?? '',
-		apiUrl: env.GITHUB_API_URL || 'https://api.github.com',
-		repo: env.GITHUB_REPOSITORY ?? '',
-	});
 
 	/** @type {import('./diff.mjs').PullFile[] | null} */
 	let files = null;

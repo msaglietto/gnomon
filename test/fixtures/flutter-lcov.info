@@ -1,4 +1,4 @@
-SF:lib/util/compact_count.dart
+SF:lib/src/module_a.dart
 DA:7,1
 DA:8,2
 DA:9,1
@@ -13,7 +13,7 @@ DA:19,3
 LF:11
 LH:11
 end_of_record
-SF:lib/util/duration_format.dart
+SF:lib/src/module_b.dart
 DA:8,1
 DA:9,1
 DA:10,2
@@ -50,7 +50,7 @@ DA:128,2
 LF:33
 LH:27
 end_of_record
-SF:lib/parsing/routine_parser.dart
+SF:lib/src/module_c.dart
 DA:37,3
 DA:45,3
 DA:50,0
@@ -144,7 +144,7 @@ DA:341,0
 LF:90
 LH:12
 end_of_record
-SF:lib/models/task.dart
+SF:lib/src/module_d.dart
 DA:22,0
 DA:28,0
 DA:42,0

@@ -42,6 +42,10 @@ inputs:
     description: Branch whose pushes save the baseline. Defaults to the repository's default branch.
     required: false
     default: ''
+  baseline-retention-days:
+    description: Days to keep each baseline artifact, the fallback when the Actions cache has evicted the baseline (it drops entries unused for 7 days). 0 uses the repository default.
+    required: false
+    default: '90'
   github-token:
     description: Token used to read the PR diff and write the comment.
     required: false
@@ -69,10 +73,10 @@ runs:
       uses: actions/cache/restore@v6
       with:
         path: ${{ runner.temp }}/gnomon-${{ inputs.id }}
-        key: gnomon-v1-${{ inputs.id }}-${{ github.event.pull_request.base.sha }}
+        key: gnomon-v1:${{ inputs.id }}:${{ github.event.pull_request.base.sha }}
         restore-keys: |
-          gnomon-v1-${{ inputs.id }}-${{ github.event.pull_request.base.sha }}-
-          gnomon-v1-${{ inputs.id }}-
+          gnomon-v1:${{ inputs.id }}:${{ github.event.pull_request.base.sha }}:
+          gnomon-v1:${{ inputs.id }}:
 
     - name: Report
       id: report
@@ -97,4 +101,13 @@ runs:
       uses: actions/cache/save@v6
       with:
         path: ${{ runner.temp }}/gnomon-${{ inputs.id }}
-        key: gnomon-v1-${{ inputs.id }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+        key: gnomon-v1:${{ inputs.id }}:${{ github.sha }}:${{ github.run_id }}:${{ github.run_attempt }}
+
+    - name: Save baseline artifact
+      if: steps.report.outputs.save == 'true'
+      continue-on-error: true
+      uses: actions/upload-artifact@v7
+      with:
+        name: gnomon-baseline-${{ inputs.id }}
+        path: ${{ runner.temp }}/gnomon-${{ inputs.id }}/snapshot.json
+        retention-days: ${{ inputs.baseline-retention-days }}
