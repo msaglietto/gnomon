@@ -118,7 +118,7 @@ export function render(r) {
 			'Tests',
 			fmtTests(head.tests),
 			bt ? fmtTests(bt) : '—',
-			bt ? (head.tests.total === bt.total ? 'no change' : `${head.tests.total > bt.total ? '+' : '−'}${Math.abs(head.tests.total - bt.total)} tests`) : '—',
+			bt ? (head.tests.total === bt.total ? 'no change' : `${head.tests.total > bt.total ? '+' : '−'}${plural(Math.abs(head.tests.total - bt.total), 'test')}`) : '—',
 		]);
 		if (head.tests.duration !== null) {
 			const was = bt?.duration ?? null;
