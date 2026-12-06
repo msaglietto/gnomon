@@ -97,3 +97,25 @@ test('junit: a ">" inside an attribute does not end the tag', () => {
 	const xml = '<testsuites><testcase name="a &lt;b> c" time="1"/><testcase name="d"><failure message="x > y"/></testcase></testsuites>';
 	assert.deepEqual(parseTestResults(xml), { total: 2, passed: 1, failed: 1, skipped: 0, duration: 1 });
 });
+
+test('expand follows symlinked directories (kcov output) without looping', async () => {
+	const { expand } = await import('../src/glob.mjs');
+	const os = await import('node:os');
+	const path = await import('node:path');
+	const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gnomon-glob-'));
+	fs.mkdirSync(path.join(root, 'kcov-out/mod.123'), { recursive: true });
+	fs.writeFileSync(path.join(root, 'kcov-out/mod.123/cobertura.xml'), '<coverage/>');
+	fs.symlinkSync('mod.123', path.join(root, 'kcov-out/coverage-mod'));
+	fs.symlinkSync('..', path.join(root, 'kcov-out/mod.123/loop'));
+	// A link and its target are one directory: listed once, so a report is not merged twice.
+	const found = expand(['kcov-out/**/cobertura.xml'], root);
+	assert.equal(found.length, 1);
+	assert.match(found[0], /^kcov-out\/(coverage-mod|mod\.123)\/cobertura\.xml$/);
+	fs.rmSync(path.join(root, 'kcov-out/mod.123'), { recursive: true });
+	fs.mkdirSync(path.join(root, 'real/mod'), { recursive: true });
+	fs.writeFileSync(path.join(root, 'real/mod/cobertura.xml'), '<coverage/>');
+	fs.rmSync(path.join(root, 'kcov-out/coverage-mod'));
+	fs.symlinkSync(path.join(root, 'real/mod'), path.join(root, 'kcov-out/coverage-mod'));
+	assert.deepEqual(expand(['kcov-out/**/cobertura.xml'], root), ['kcov-out/coverage-mod/cobertura.xml']);
+	fs.rmSync(root, { recursive: true, force: true });
+});
