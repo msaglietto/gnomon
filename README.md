@@ -147,3 +147,9 @@ pnpm check  # tsc over the JSDoc types
 ```
 
 No runtime dependencies: the action runs `src/main.mjs` with the runner's `node` (18 or newer).
+
+## Troubleshooting
+
+- **No comment, report only in the job summary:** the job needs `pull-requests: write`. PRs from forks always get a read-only token.
+- **"No baseline yet" after merging:** check the push run on the default branch for the "Save baseline" steps, and that the job has `actions: read` (needed to read the artifact once the cache entry is gone).
+- **A file is missing from coverage:** most tools only report files a test loaded. Configure the tool to include all source files (Vitest: `coverage.include`).
