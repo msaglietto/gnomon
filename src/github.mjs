@@ -30,6 +30,18 @@ export function client({ token, apiUrl, repo }) {
 		return { data: await res.json(), link: res.headers.get('link') ?? '' };
 	}
 
+	/** Artifact downloads redirect to a signed blob URL, which must be fetched without the token. @param {string} url */
+	async function download(url) {
+		let res = await fetch(url, {
+			headers: { authorization: `Bearer ${token}`, 'user-agent': 'gnomon-action' },
+			redirect: 'manual',
+		});
+		const location = res.headers.get('location');
+		if (res.status >= 300 && res.status < 400 && location) res = await fetch(location);
+		if (!res.ok) throw new GitHubError(res.status, `GET ${url}: ${res.status}`);
+		return Buffer.from(await res.arrayBuffer());
+	}
+
 	/** @param {string} url @param {number} maxPages */
 	async function paginate(url, maxPages) {
 		/** @type {any[]} */
@@ -47,6 +59,19 @@ export function client({ token, apiUrl, repo }) {
 	return {
 		/** @param {number} pr @returns {Promise<import('./diff.mjs').PullFile[]>} */
 		pullFiles: (pr) => paginate(`/repos/${repo}/pulls/${pr}/files?per_page=100`, 30),
+
+		/**
+		 * Zip of the newest unexpired artifact `name` saved from `branch`,
+		 * preferring the one built from `sha`.
+		 * @param {string} name @param {string} branch @param {string} sha
+		 */
+		async latestArtifact(name, branch, sha) {
+			const { data } = await request('GET', `/repos/${repo}/actions/artifacts?name=${encodeURIComponent(name)}&per_page=100`);
+			/** @type {any[]} */
+			const found = data.artifacts.filter((/** @type {any} */ a) => !a.expired && a.workflow_run?.head_branch === branch);
+			const pick = found.find((a) => a.workflow_run.head_sha === sha) ?? found[0];
+			return pick ? download(pick.archive_download_url) : null;
+		},
 
 		/**
 		 * Edits the comment carrying `marker`, or creates one.
