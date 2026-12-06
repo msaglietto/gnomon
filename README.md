@@ -119,7 +119,7 @@ coverage: packages/*/coverage/lcov.info
     test-results: target/nextest/ci/junit.xml
 ```
 
-**Zig, C, C++** (untested). Run the test binary under [kcov](https://github.com/SimonKagstrom/kcov), which writes Cobertura: `coverage: kcov-out/**/cobertura.xml`.
+**Zig, C, C++** (used in zygos). Run the test binaries under [kcov](https://github.com/SimonKagstrom/kcov), which writes Cobertura: `coverage: kcov-out/**/cobertura.xml`. Build Zig tests with `use_llvm = true` so kcov can read the debug info. kcov is in apt from Ubuntu 26.04.
 
 **Node's built-in runner** (this repo's own CI):
 

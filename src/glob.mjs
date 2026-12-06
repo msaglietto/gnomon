@@ -36,24 +36,42 @@ function staticPrefix(/** @type {string} */ pattern) {
 }
 
 /**
+ * Follows symlinks (kcov writes its per-binary reports behind one); `seen`
+ * holds real paths so a link cycle is walked once.
  * @param {string} absDir
  * @param {string} relDir
  * @param {(rel: string) => void} onFile
  * @param {boolean} enterSkipped
+ * @param {Set<string>} [seen]
  */
-function walk(absDir, relDir, onFile, enterSkipped) {
+function walk(absDir, relDir, onFile, enterSkipped, seen = new Set()) {
 	let entries;
 	try {
+		const real = fs.realpathSync(absDir);
+		if (seen.has(real)) return;
+		seen.add(real);
 		entries = fs.readdirSync(absDir, { withFileTypes: true });
 	} catch {
 		return;
 	}
 	for (const entry of entries) {
 		const rel = relDir ? `${relDir}/${entry.name}` : entry.name;
-		if (entry.isDirectory()) {
+		const abs = path.join(absDir, entry.name);
+		let isDir = entry.isDirectory();
+		let isFile = entry.isFile();
+		if (entry.isSymbolicLink()) {
+			try {
+				const st = fs.statSync(abs);
+				isDir = st.isDirectory();
+				isFile = st.isFile();
+			} catch {
+				continue;
+			}
+		}
+		if (isDir) {
 			if (!enterSkipped && SKIPPED_DIRS.has(entry.name)) continue;
-			walk(path.join(absDir, entry.name), rel, onFile, enterSkipped);
-		} else if (entry.isFile()) {
+			walk(abs, rel, onFile, enterSkipped, seen);
+		} else if (isFile) {
 			onFile(rel);
 		}
 	}
